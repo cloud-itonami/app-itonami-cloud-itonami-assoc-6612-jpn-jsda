@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-6612-jpn-jsda
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.jsdaindustryrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-6612-jpn-jsda")
+  (:iri-base "https://itonami.cloud/ns/jsda-industry-rule-catalog#")
+
+  (class :jsda-industry-rule-catalog/RegulatoryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:jsda-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :jsda-industry-rule-catalog/ruleId)
+    (:required [:jsda-industry-rule-catalog/ruleId :jsda-industry-rule-catalog/ruleTitle :jsda-industry-rule-catalog/ruleCategory :jsda-industry-rule-catalog/effectiveDate :jsda-industry-rule-catalog/revisionCount :jsda-industry-rule-catalog/isCurrentlyEffective :jsda-industry-rule-catalog/obligationId :jsda-industry-rule-catalog/snapshotId])
+    (:invariant "Every RegulatoryRule instance must trace its origin to src/association_facts.kotoba; fabricated rules are forbidden.")
+    (:meaning "Sole production catalog authority for JSDA self-regulatory rules; no rule may exist outside this authority."))
+
+  (class :jsda-industry-rule-catalog/AssociationMember
+    (:extends [:kotoba/Resource])
+    (:implements [:jsda-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :jsda-industry-rule-catalog/memberId)
+    (:required [:jsda-industry-rule-catalog/memberId :jsda-industry-rule-catalog/memberName :jsda-industry-rule-catalog/membershipType :jsda-industry-rule-catalog/joinedDate :jsda-industry-rule-catalog/isActive])
+    (:invariant "If an association is not explicitly admitted, it has zero spec-basis — no rule, obligation, or link may be synthesized.")
+    (:meaning "Gate that denies any association not explicitly admitted from receiving spec-basis."))
+
+  (class :jsda-industry-rule-catalog/ComplianceObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:jsda-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :jsda-industry-rule-catalog/obligationId)
+    (:required [:jsda-industry-rule-catalog/obligationId :jsda-industry-rule-catalog/obligationDescription :jsda-industry-rule-catalog/severityLevel :jsda-industry-rule-catalog/reviewFrequencyDays :jsda-industry-rule-catalog/lastReviewDate :jsda-industry-rule-catalog/memberId])
+    (:invariant "Once isImmutable is true on an AuditLedgerEntry, no subsequent mutation of that entry is permitted.")
+    (:meaning "Ensures audit ledger entries cannot be modified after recording."))
+
+  (class :jsda-industry-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:jsda-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :jsda-industry-rule-catalog/entryId)
+    (:required [:jsda-industry-rule-catalog/entryId :jsda-industry-rule-catalog/eventTimestamp :jsda-industry-rule-catalog/outcomeStatus :jsda-industry-rule-catalog/evidenceHash :jsda-industry-rule-catalog/isImmutable :jsda-industry-rule-catalog/memberId])
+    (:invariant "Every IsicSectorLink must reference a valid ISIC code already wired into cloud-itonami-isic-8291.")
+    (:meaning "Maintains the mapping between JSDA rules and ISIC 6612 securities brokerage classifications."))
+
+  (class :jsda-industry-rule-catalog/CatalogSnapshot
+    (:extends [:kotoba/Resource])
+    (:implements [:jsda-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :jsda-industry-rule-catalog/snapshotId)
+    (:required [:jsda-industry-rule-catalog/snapshotId :jsda-industry-rule-catalog/snapshotTimestamp :jsda-industry-rule-catalog/totalRuleCount :jsda-industry-rule-catalog/sourceAuthority :jsda-industry-rule-catalog/isFailClosed])
+    (:invariant "A CatalogSnapshot must have a non-empty sourceAuthority field matching the Kotoba source authority declared in ADR-2607141700.")
+    (:meaning "Guarantees that every catalog snapshot carries verifiable source authority metadata."))
+
+  (class :jsda-industry-rule-catalog/IscSectorLink
+    (:extends [:kotoba/Resource])
+    (:implements [:jsda-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :jsda-industry-rule-catalog/linkId)
+    (:required [:jsda-industry-rule-catalog/linkId :jsda-industry-rule-catalog/isicCode :jsda-industry-rule-catalog/isicDescription :jsda-industry-rule-catalog/relevanceScore :jsda-industry-rule-catalog/linkedDate :jsda-industry-rule-catalog/ruleId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A cross-reference between a JSDA rule and an ISIC industry classification code, enabling vertical compliance-intelligence mapping."))
+
+  (relation :jsda-industry-rule-catalog/memberObligation
+    (:from :jsda-industry-rule-catalog/AssociationMember)
+    (:to :jsda-industry-rule-catalog/ComplianceObligation)
+    (:foreign-key :jsda-industry-rule-catalog/memberId))
+
+  (relation :jsda-industry-rule-catalog/obligationDerivedFrom
+    (:from :jsda-industry-rule-catalog/ComplianceObligation)
+    (:to :jsda-industry-rule-catalog/RegulatoryRule)
+    (:foreign-key :jsda-industry-rule-catalog/obligationId))
+
+  (relation :jsda-industry-rule-catalog/memberAuditEntry
+    (:from :jsda-industry-rule-catalog/AssociationMember)
+    (:to :jsda-industry-rule-catalog/AuditLedgerEntry)
+    (:foreign-key :jsda-industry-rule-catalog/memberId))
+
+  (relation :jsda-industry-rule-catalog/ruleSectorLink
+    (:from :jsda-industry-rule-catalog/RegulatoryRule)
+    (:to :jsda-industry-rule-catalog/IscSectorLink)
+    (:foreign-key :jsda-industry-rule-catalog/ruleId))
+
+  (relation :jsda-industry-rule-catalog/snapshotContains
+    (:from :jsda-industry-rule-catalog/CatalogSnapshot)
+    (:to :jsda-industry-rule-catalog/RegulatoryRule)
+    (:foreign-key :jsda-industry-rule-catalog/snapshotId))
+
+  (action :jsda-industry-rule-catalog/register-catalog-snapshot
+    (:target :jsda-industry-rule-catalog/CatalogSnapshot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new point-in-time snapshot of the JSDA rule catalog with provenance metadata."))
+
+  (action :jsda-industry-rule-catalog/flag-rule-revision
+    (:target :jsda-industry-rule-catalog/RegulatoryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a regulatory rule as having been revised and increments its revision count."))
+
+  (action :jsda-industry-rule-catalog/record-audit-entry
+    (:target :jsda-industry-rule-catalog/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit ledger entry for a compliance event against a member entity."))
+
+  (action :jsda-industry-rule-catalog/deactivate-member
+    (:target :jsda-industry-rule-catalog/AssociationMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets a member entity's active status to false, reflecting withdrawal or expulsion."))
+
+  (action :jsda-industry-rule-catalog/update-obligation-review
+    (:target :jsda-industry-rule-catalog/ComplianceObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the most recent compliance review date for an obligation."))
+
+)
