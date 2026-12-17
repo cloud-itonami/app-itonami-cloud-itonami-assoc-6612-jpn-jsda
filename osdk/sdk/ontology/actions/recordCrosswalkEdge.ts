@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace updateObligationReview {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,38 +53,32 @@ export namespace updateObligationReview {
       nullable: false;
       type: 'string';
     };
-    lastReviewDate: {
-      displayName: 'LastReviewDate';
+    mappingRelation: {
+      displayName: 'MappingRelation';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    memberId: {
-      displayName: 'MemberId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    obligationDescription: {
-      displayName: 'ObligationDescription';
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    obligationId: {
-      displayName: 'ObligationId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    reviewFrequencyDays: {
-      displayName: 'ReviewFrequencyDays';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    severityLevel: {
-      displayName: 'SeverityLevel';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,10 +98,16 @@ export namespace updateObligationReview {
   };
 
   /**
-   * Records the most recent compliance review date for an obligation.
+   * Record a verified crosswalk edge from ASSOC-6612-JPN-JSDA.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -97,17 +115,15 @@ export namespace updateObligationReview {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastReviewDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly memberId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly obligationDescription: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly obligationId: ActionParam.PrimitiveType<'string'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly reviewFrequencyDays: ActionParam.PrimitiveType<'integer'>;
-
-    readonly severityLevel: ActionParam.PrimitiveType<'string'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace updateObligationReview {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records the most recent compliance review date for an obligation.
+     * Record a verified crosswalk edge from ASSOC-6612-JPN-JSDA.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: updateObligationReview.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<updateObligationReview.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Records the most recent compliance review date for an obligation.
+ * Record a verified crosswalk edge from ASSOC-6612-JPN-JSDA.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastReviewDate]
- * @param {ActionParam.PrimitiveType<"string">} [memberId]
- * @param {ActionParam.PrimitiveType<"string">} obligationDescription
- * @param {ActionParam.PrimitiveType<"string">} obligationId
- * @param {ActionParam.PrimitiveType<"integer">} reviewFrequencyDays
- * @param {ActionParam.PrimitiveType<"string">} severityLevel
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface updateObligationReview extends ActionDefinition<updateObligationReview.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'updateObligationReview';
-    description: 'Records the most recent compliance review date for an obligation.';
-    displayName: 'Update Obligation Review';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ASSOC-6612-JPN-JSDA.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      ComplianceObligation: {
+      Assoc6612JpnJsdaCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: updateObligationReview.ParamsDefinition;
-    rid: 'ri.action.update-obligation-review';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'update-obligation-review';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: updateObligationReview.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'updateObligationReview';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'update-obligation-review';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const updateObligationReview: updateObligationReview = {
-  apiName: 'updateObligationReview',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'update-obligation-review',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

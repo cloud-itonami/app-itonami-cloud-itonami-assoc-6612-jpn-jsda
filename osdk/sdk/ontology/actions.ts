@@ -1,5 +1,3 @@
-export { deactivateMember } from './actions/deactivateMember.js';
-export { flagRuleRevision } from './actions/flagRuleRevision.js';
-export { recordAuditEntry } from './actions/recordAuditEntry.js';
-export { registerCatalogSnapshot } from './actions/registerCatalogSnapshot.js';
-export { updateObligationReview } from './actions/updateObligationReview.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
