@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegulatoryRule } from './RegulatoryRule.js';
+import type { Assoc6612JpnJsdaSchemeEntry } from './Assoc6612JpnJsdaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace IscSectorLink {
+export namespace Assoc6612JpnJsdaReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isicCode'
-    | 'isicDescription'
-    | 'linkedDate'
-    | 'linkId'
-    | 'relevanceScore'
-    | 'ruleId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly rule: $SingleLinkAccessor<RegulatoryRule>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc6612JpnJsdaSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,39 +70,39 @@ export namespace IscSectorLink {
     /**
      *   property status: active
      *
-     *   display name: 'IsicCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isicCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsicDescription'
+     *   display name: 'ReceiptId'
      */
-    readonly isicDescription: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LinkedDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly linkedDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LinkId'
+     *   display name: 'RootCid'
      */
-    readonly linkId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RelevanceScore'
+     *   display name: 'SchemeEntryId'
      */
-    readonly relevanceScore: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'StorageBackend'
      */
-    readonly ruleId: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace IscSectorLink {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<IscSectorLink, IscSectorLink.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc6612JpnJsdaReceipt, Assoc6612JpnJsdaReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IscSectorLink.Props = keyof IscSectorLink.Props,
-  > = $Osdk.Instance<IscSectorLink, OPTIONS, K>;
+    K extends keyof Assoc6612JpnJsdaReceipt.Props = keyof Assoc6612JpnJsdaReceipt.Props,
+  > = $Osdk.Instance<Assoc6612JpnJsdaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IscSectorLink.Props = keyof IscSectorLink.Props,
+    K extends keyof Assoc6612JpnJsdaReceipt.Props = keyof Assoc6612JpnJsdaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface IscSectorLink extends $ObjectTypeDefinition {
+export interface Assoc6612JpnJsdaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'IscSectorLink';
-  primaryKeyApiName: 'linkId';
+  apiName: 'Assoc6612JpnJsdaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: IscSectorLink.ObjectSet;
-    props: IscSectorLink.Props;
-    linksType: IscSectorLink.Links;
-    strictProps: IscSectorLink.StrictProps;
-    requiredProps: 'linkId';
-    apiName: 'IscSectorLink';
-    description: 'A cross-reference between a JSDA rule and an ISIC industry classification code, enabling vertical compliance-intelligence mapping.';
-    displayName: 'ISIC Sector Link';
+    objectSet: Assoc6612JpnJsdaReceipt.ObjectSet;
+    props: Assoc6612JpnJsdaReceipt.Props;
+    linksType: Assoc6612JpnJsdaReceipt.Links;
+    strictProps: Assoc6612JpnJsdaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc6612JpnJsdaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-6612-JPN-JSDA.';
+    displayName: 'ASSOC-6612-JPN-JSDA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface IscSectorLink extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      rule: $ObjectMetadata.Link<RegulatoryRule, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc6612JpnJsdaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'linkId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,39 +205,39 @@ export interface IscSectorLink extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsicCode'
+       *   display name: 'OntologyVerificationState'
        */
-      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsicDescription'
+       *   display name: 'ReceiptId'
        */
-      isicDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LinkedDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      linkedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LinkId'
+       *   display name: 'RootCid'
        */
-      linkId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RelevanceScore'
+       *   display name: 'SchemeEntryId'
        */
-      relevanceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'StorageBackend'
        */
-      ruleId: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface IscSectorLink extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.IscSectorLink';
+    rid: 'ri.Assoc6612JpnJsdaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'linkId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const IscSectorLink = {
+export const Assoc6612JpnJsdaReceipt = {
   type: 'object',
-  apiName: 'IscSectorLink',
+  apiName: 'Assoc6612JpnJsdaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'linkId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.IscSectorLink',
+    rid: 'ri.Assoc6612JpnJsdaReceipt',
   },
-} satisfies IscSectorLink & { internalDoNotUseMetadata: { rid: string } } as IscSectorLink;
+} satisfies Assoc6612JpnJsdaReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc6612JpnJsdaReceipt;
